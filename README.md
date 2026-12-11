@@ -1,5 +1,18 @@
 # Predictive maintenance: gradient boosting, a cost-based decision threshold, and a maintenance brief
 
+![Precision-recall curves for the final model and the three baselines](docs/figures/pr_curves.png)
+
+[![CI](https://github.com/maharshibandari/hybrid-ml-llm-predictive-maintenance/actions/workflows/ci.yml/badge.svg)](https://github.com/maharshibandari/hybrid-ml-llm-predictive-maintenance/actions/workflows/ci.yml) ![MIT licence](https://img.shields.io/badge/license-MIT-blue) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+
+| | |
+| --- | --- |
+| **What it is** | Predictive maintenance on the UCI AI4I 2020 sensor dataset: download and SHA-256 check, physics-aware features, gradient boosting, a decision threshold fitted to the cost of a missed failure, per-failure-mode models, and a maintenance brief behind a CLI and a FastAPI service. |
+| **Headline result** | 5-fold cross-validation PR-AUC **0.891** against a 0.423 logistic baseline; time-ordered holdout PR-AUC **0.801**. |
+| **Stack** | Python 3.10+, scikit-learn, pandas, FastAPI. CPU only, no GPU, no API key. |
+| **Tests** | 76 pytest tests; GitHub Actions CI runs them, then a reduced end-to-end pipeline. |
+| **Where to start** | [Quickstart](#quickstart) - three commands from a clean clone. |
+
+
 A working predictive-maintenance pipeline on the [UCI AI4I 2020 dataset](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset): download and checksum, physics-aware feature engineering, a gradient-boosting failure model, a decision threshold fitted to what a miss actually costs, per-failure-mode heads, a sensitivity sweep, and a maintenance brief that a template renders by default and an OpenAI-compatible model can render instead.
 
 The point of the repo is the part most failure-prediction demos skip: the model outputs a probability, and turning that into "inspect this machine" is a cost decision that has to be fitted and reported, not assumed at 0.5.
@@ -152,6 +165,10 @@ pdmaint serve [--host 127.0.0.1] [--port 8000] [--reload]
 ```
 
 `pdmaint all --json` prints the whole results dictionary, which is what `reports/results.json` contains.
+
+![pdmaint brief --top 1 on a real holdout machine](docs/demo.gif)
+
+_The capture above is real output from `pdmaint brief --top 1`, not a mock-up._
 
 ## HTTP service
 
