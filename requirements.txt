@@ -1,0 +1,7 @@
+# Runtime dependencies. Versions are the ones the published numbers were
+# measured with; newer releases should work but will move the numbers slightly.
+numpy>=1.26,<3
+pandas>=2.1,<3
+scikit-learn>=1.4,<2
+fastapi>=0.110,<1
+uvicorn>=0.27,<1

@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+          pip install -e .
+
+      - name: Tests
+        run: pytest -q
+
+      - name: Cache the dataset
+        uses: actions/cache@v4
+        with:
+          path: data/ai4i2020.csv
+          key: ai4i2020-dc6630cd
+
+      - name: Pipeline smoke run
+        run: pdmaint all --folds 3 --inner-folds 2 --briefs 1 --no-llm
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            reports/
+            docs/figures/
+          if-no-files-found: error
